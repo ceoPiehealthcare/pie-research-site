@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OASIS와 망막 AI 연구 | 파이헬스케어</title>
+<meta name="claude:search" content="망막 영상 계측 기술 OASIS를 소개하는 한국어 연구 홈페이지. 스크롤하면 수만 개의 점이 망막, OASIS 글자, 다섯 겹의 구조, 41개 막대, 열지도로 변한다. 이어지는 계측실에서 지표를 누르면 합성 망막 위에 측정 구역과 식이 나타나고, 카메라 표준화 비교, 품질 점수 실험, 판정 기준점 실험을 직접 해볼 수 있다. 논문과 특허 목록도 있다.">
+<meta name="description" content="안저 사진을 표준화하고 41개 지표로 계측하는 OASIS 기술과 CoMoE, REMEDIS 연구, 논문과 특허를 소개합니다.">
+<link rel="canonical" href="https://www.piehealthcare.ai.kr/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.piehealthcare.ai.kr/"><meta property="og:title" content="OASIS와 망막 AI 연구 | 파이헬스케어"><meta property="og:description" content="안저 사진을 표준화하고 41개 지표로 계측하는 OASIS 기술과 CoMoE, REMEDIS 연구, 논문과 특허를 소개합니다."><meta property="og:image" content="https://www.piehealthcare.ai.kr/og.jpg"><meta property="og:locale" content="ko_KR">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}body{margin:0;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}h1,h2,h3,h4,p,ul,ol,dl,dd,figure,table{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}img,svg,canvas{max-width:100%}:focus-visible{outline:3px solid currentColor;outline-offset:3px}.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--b:#2413e8;--o:#ff3d17;--k:#0b0b17;--s:#565669;--l:#d9d9e3;--p:max(5vw,20px)}
+body{background:#fff;color:var(--k);font:400 17px/1.75 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1.2;text-wrap:balance}
+header{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--k);display:flex;justify-content:space-between;gap:24px;padding:0 var(--p);align-items:center}
+.lg{font-weight:700;text-decoration:none;min-height:60px;display:flex;align-items:center;white-space:nowrap}header nav{display:flex;gap:26px;overflow-x:auto}header nav a{text-decoration:none;font-size:16px;min-height:60px;display:flex;align-items:center;white-space:nowrap}header nav a:hover{color:var(--b)}
+.hd{max-width:760px;margin-bottom:36px}.hd h2{font-size:clamp(31px,4.2vw,58px)}.hd p{margin-top:14px;font-size:18px;color:var(--s)}
+.lab{background:var(--b);color:#fff;padding:clamp(56px,7vw,104px) var(--p)}.lab .hd p{color:#dcd9ff}
+.bench{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.view{position:relative;aspect-ratio:1;border-radius:50%;overflow:hidden;background:#0b0504}.view img,.view svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}#av{opacity:.0}.view[data-m="1"] #av{opacity:.62;mix-blend-mode:multiply}.view[data-m="1"] #im{filter:brightness(1.5) saturate(.55)}.view[data-m="2"] #av{opacity:1}
+#ov text{font:700 26px Pretendard,sans-serif;fill:#fff;paint-order:stroke;stroke:#0b0b17;stroke-width:7px}
+.sw,.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.sw button,.tabs button{min-height:44px;padding:0 18px;border:1.5px solid currentColor;background:none;border-radius:4px;font-weight:600}.sw button[aria-pressed=true],.tabs button[aria-pressed=true]{background:#fff;color:var(--k);border-color:#fff}
+figcaption,.fine{font-size:14px;margin-top:12px;line-height:1.6}.fine{color:var(--s);max-width:60em}
+.chips{column-gap:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #ffffff66}.chips button{display:flex;justify-content:space-between;align-items:baseline;gap:10px;min-height:54px;padding:8px 12px 8px 0;border:0;border-bottom:1px solid #ffffff66;background:none;text-align:left;font-weight:600;font-size:16px}.chips button b{font-variant-numeric:tabular-nums;font-size:19px}.chips button[aria-pressed=true]{background:#fff;color:var(--k);padding-left:12px}
+.read{margin-top:26px;min-height:320px}.read strong{display:block;font:700 clamp(58px,7vw,104px)/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-.05em}.read strong small{font-size:.28em;letter-spacing:0;margin-left:.3em}.read h3{font-size:25px;margin-top:14px}.read p{margin-top:10px}.read code{display:block;margin-top:14px;padding:12px 14px;background:#0b0b1759;font:500 16px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,80px)}.groups h3{font-size:25px;margin-bottom:8px}
+.wide{padding:clamp(64px,8vw,124px) var(--p);border-bottom:1px solid var(--l)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,36px)}.cmp{position:relative;aspect-ratio:1;background:#000;overflow:hidden}.cmp img{position:absolute;inset:0;width:100%;height:100%}.cmp .top{clip-path:inset(0 calc(100% - var(--c)) 0 0)}.cmp i{position:absolute;top:0;bottom:0;left:var(--c);width:2px;background:#fff}
+.rg{display:block;font-weight:600;margin-top:20px}.rg input{display:block;width:100%;height:44px;accent-color:var(--b)}
+.delta{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:20px clamp(28px,5vw,80px);align-items:end;margin-top:28px}.delta span{display:block;font-size:15px}.delta b{font-size:clamp(52px,7.4vw,112px);line-height:1;letter-spacing:-.05em;color:#a5a5b4}.delta .a{color:var(--b)}.delta p{font-size:14px;color:var(--s);max-width:40em}
+.qc{background:#f3f2ff}.qcg{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(24px,5vw,80px)}#qcv{width:100%;height:auto;background:#000;border-radius:50%}
+.bars{margin-top:20px;display:grid;gap:12px}.bars div{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:16px}.bars i{height:14px;background:#0b0b171a;position:relative;overflow:hidden}.bars i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--c,var(--b));transition:width .25s}.bars b{text-align:right;font-variant-numeric:tabular-nums}
+.verdict{margin-top:22px;font-size:23px;font-weight:700;line-height:1.4;min-height:2.8em}
+.flow ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:3px solid var(--k)}.flow li{padding:20px 22px 0 0;position:relative}.flow li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--b)}.flow li h3{font-size:23px;margin-top:8px}.flow li p{margin:10px 0 12px;font-size:16px;line-height:1.65}.flow li b{font-size:15px;color:var(--b)}
+.pct,.roc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,80px);align-items:center;margin-top:64px}.roc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:0}.pct svg,.roc svg{width:100%;height:auto}svg text{font-family:Pretendard,sans-serif}#pt{font-size:19px;font-weight:600;margin-top:8px}
+.roc dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin-top:18px}.roc dt{font-size:15px;color:var(--s)}.roc dd{font-size:42px;font-weight:700;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.dark{background:var(--k);color:#fff;padding:clamp(64px,8vw,124px) var(--p)}.dark .hd p{color:#b9b9cc}.dark .bars i{background:#ffffff26}.dark .fine{color:#b9b9cc}.dark .bars{--b:#8f86ff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,104px);margin-top:64px}.two h3{font-size:clamp(23px,2.3vw,32px);margin-bottom:14px}.two p+p{margin-top:12px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(32px,6vw,104px);margin-top:56px}.rules b{display:block;font-size:20px;line-height:1.4;margin-bottom:4px}
+article{padding:26px 0;border-top:1px solid var(--k)}article h3{font-size:clamp(20px,2vw,28px);max-width:32em;line-height:1.4}article p{margin-top:8px;max-width:54em}.cite{min-height:44px;margin-left:12px;padding:0 16px;border:1px solid var(--k);background:none;border-radius:4px}article a{color:var(--b);font-weight:600}
+th,td{text-align:left;padding:13px 18px 13px 0;border-bottom:1px solid var(--l);vertical-align:top;font-size:16px;line-height:1.55}th{border-bottom:2px solid var(--k)}.n{white-space:nowrap;font-variant-numeric:tabular-nums}.hi td{font-weight:700;color:var(--b)}
+.ref h2{font-size:25px;margin-bottom:14px}.ref li{margin-bottom:8px;max-width:60em}
+.con{background:var(--o);padding:clamp(64px,8vw,124px) var(--p)}.con h2{font-size:clamp(31px,4.6vw,66px)}.con p{max-width:38em;margin:18px 0 32px}.con a{display:block;width:fit-content;max-width:100%;font-size:clamp(23px,3.6vw,52px);font-weight:700;letter-spacing:-.04em;text-decoration:none;overflow-wrap:anywhere}address{font-style:normal}
+footer{background:var(--k);color:#b9b9cc;padding:36px var(--p) 48px;font-size:14px}footer nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-bottom:14px}footer a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center;font-size:16px}
+@media(max-width:860px){.bench,.qcg,.pct,.roc,.two,.groups,.rules{grid-template-columns:minmax(0,1fr)}.flow ol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--k)}.flow li{padding:0 0 30px 24px}.flow li::before{top:10px;left:-9px}.delta{grid-template-columns:auto auto}.delta p{grid-column:1/-1}.lg{font-size:16px}header{flex-wrap:wrap;gap:0}header nav{width:100%;gap:20px}header nav a{min-height:44px}.lg{min-height:44px}html{scroll-padding-top:110px}.read{min-height:0}td:first-child{min-width:260px}}
+.dive{--bg:#fff;--ink:#0b0b17;position:relative;background:var(--bg)}.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fly{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none;color:var(--ink)}.fly li{height:150vh;height:150svh;padding:0 var(--p)}.fly li:last-child{height:100vh;height:100svh}.fly li>div{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;width:min(44%,640px)}
+.fly h1{font-size:clamp(50px,6.6vw,116px);line-height:1.02;letter-spacing:-.05em}.fly h2{font-size:clamp(40px,5vw,88px);line-height:1.04;letter-spacing:-.05em}.fly p{margin-top:clamp(14px,1.8vw,26px);font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:25em;font-weight:500}.fly #cnt{display:inline-block;font-size:2.1em;line-height:.9;font-variant-numeric:tabular-nums}
+.fly .mid>div{width:100%;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:12vh}.fly .mid p{max-width:36em}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lb{position:absolute;left:0;top:0;opacity:0;font-weight:700;font-size:17px;white-space:nowrap;color:#0b0b17;background:#ffffffd9;padding:2px 9px;border-radius:4px}
+.ov{position:sticky}
+@media(max-width:760px){.fly li>div{width:100%;justify-content:flex-end;padding-bottom:7vh}.fly h2{font-size:41px}.fly h1{font-size:52px}.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 24%,transparent 48%)}.fly .mid>div{padding-bottom:11vh;text-align:left;align-items:flex-start}}
+.dive .stage canvas{height:100%!important;max-height:none;aspect-ratio:auto}header.ov a{color:inherit}
+.dive{margin-top:-61px}@media(max-width:760px){.dive{margin-top:-89px}}
+</style>
+</head>
+<body>
+<header class="ov"><a class="lg" href="#top">파이헬스케어 기술연구</a><nav><a href="#oasis">OASIS</a><a href="#std">표준화</a><a href="#qc">품질</a><a href="#models">모델</a><a href="#valid">검증</a><a href="#papers">논문·특허</a></nav></header>
+<main id="top">
+<section class="dive" id="dive"><div class="stage" id="stage"><canvas id="cv" role="img" aria-label="수만 개의 점이 망막, OASIS 글자, 분할된 구조, 41개 막대, 전문가 묶음, 열지도, 눈으로 변하는 3D 장면"></canvas><div aria-hidden="true"><span class="lb">동맥</span><span class="lb">정맥</span><span class="lb">시신경유두</span><span class="lb">함몰부</span><span class="lb">중심와</span></div></div><ol class="fly"><li class=""><div><h1>망막을 배우는<br>인공지능</h1><p>파이헬스케어는 망막 영상에서 몸의 신호를 읽는 의료 AI를 연구합니다.</p></div></li><li class="mid"><div><h2><span class="vh">OASIS</span></h2><p>Ophthalmic Analysis Segmentation Image System. 안저 사진을 잴 수 있는 지도로 바꾸는 파이헬스케어의 계측 기술입니다.</p></div></li><li class=""><div><h2>같은 눈, 다른 사진</h2><p>카메라가 바뀌면 색도 밝기도 휘어짐도 달라집니다. OASIS는 촬영 조건의 차이를 걷어내고 같은 기준 위에 올립니다.</p></div></li><li class=""><div><h2>다섯 겹으로<br>나눕니다</h2><p>동맥, 정맥, 시신경유두, 함몰부, 중심와. 뒤섞여 보이던 구조를 픽셀 단위로 분리합니다.</p></div></li><li class=""><div><h2><span id="cnt">41</span>개의 눈금</h2><p>굵기, 비율, 복잡도, 굽은 정도, 거리. 눈으로 가늠하던 것을 41개 숫자로 바꾸고, 정상 눈의 분포와 견줍니다.</p></div></li><li class=""><div><h2>CoMoE, 전문가를 부릅니다</h2><p>서로 다른 특징을 잘 보는 여러 AI가 OASIS의 숫자를 나누어 읽고, 문제에 맞는 의견을 모읍니다.</p></div></li><li class=""><div><h2>REMEDIS, 이유를 보여줍니다</h2><p>AI가 어디를 보았는지 솟아오른 열지도로 드러냅니다. 판단은 의료진이 합니다.</p></div></li><li class=""><div><h2>숫자로 남는 눈</h2><p>이제 직접 재 보세요. 아래 계측실에서 OASIS의 방식을 체험할 수 있습니다.</p></div></li></ol></section>
+<section class="lab" id="oasis"><div class="hd"><h2>OASIS 계측실</h2><p>지표를 누르면 사진의 어디를 어떻게 재는지 보입니다.</p></div>
+<div class="bench"><figure><div class="view" id="view"><img id="im" src="raw.jpg" alt="합성 망막 사진"><img id="av" src="av.jpg" alt=""><svg id="ov" viewBox="0 0 1000 1000" aria-hidden="true"></svg></div><div class="sw" role="group" aria-label="보기 방식"><button data-m="0">원본</button><button data-m="1" aria-pressed="true">겹쳐 보기</button><button data-m="2">혈관만</button></div><figcaption>그림 1. 합성 망막에서 분리한 동맥(주황)과 정맥(파랑). 실제 환자 영상이 아닙니다.</figcaption></figure>
+<div class="panel"><div class="chips" id="chips" role="group" aria-label="지표"></div><div class="read" id="read" aria-live="polite"></div></div></div>
+<div class="groups"><div><h3>혈관</h3><p>동맥과 정맥의 굵기, 굵기의 비, 가지의 복잡도, 굽은 정도, 차지하는 면적을 잽니다. 고혈압, 동맥경화처럼 온몸의 혈관이 바뀌는 병을 연구할 때 자주 쓰는 값입니다.</p></div><div><h3>시신경</h3><p>시신경유두와 그 안의 함몰부를 나누어 크기와 비율을 잽니다. 함몰비는 녹내장 연구의 기본 지표입니다.</p></div><div><h3>해부 구조</h3><p>중심와와 시신경유두의 거리와 방향을 기준자로 삼습니다. 사진의 확대율이 달라도 같은 자로 잴 수 있습니다.</p></div></div></section>
+
+<section class="wide" id="std"><div class="hd"><h2>카메라가 달라도 같은 눈으로</h2><p>같은 망막을 어둡고 푸른 조건과 밝고 누런 조건으로 바꾼 뒤, 표준화 전후를 비교했습니다. 손잡이를 움직여 보세요.</p></div>
+<div class="duo"><figure><div class="cmp" style="--c:50%"><img src="stdA.jpg" alt="표준화한 사진 가"><img class="top" src="camA.jpg" alt="어두운 조건의 사진"><i></i></div><figcaption>조건 가: 어둡고 푸른 조명, 한쪽 그늘, 노이즈</figcaption></figure><figure><div class="cmp" style="--c:50%"><img src="stdB.jpg" alt="표준화한 사진 나"><img class="top" src="camB.jpg" alt="밝은 조건의 사진"><i></i></div><figcaption>조건 나: 과다 노출, 누런 색조</figcaption></figure></div>
+<label class="rg">왼쪽은 촬영 그대로, 오른쪽은 표준화 후<input type="range" id="cmp" min="0" max="100" value="50"></label>
+<div class="delta"><div><span>표준화 전 두 사진의 색 차이</span><b>77.7</b></div><div><span>표준화 후</span><b class="a">9.2</b></div><p>픽셀값 평균 차이, 255단계 기준. 조명 불균일 보정, 색 채널별 중앙값과 산포 맞춤, 국소 대비 보정을 적용한 시연 결과입니다. 실제 제품의 성능 수치가 아닙니다.</p></div></section>
+
+<section class="wide qc" id="qc"><div class="hd"><h2>재지 말아야 할 사진을 먼저 거릅니다</h2><p>흐린 사진에서 잰 굵기는 틀린 굵기입니다. 사진을 망가뜨려 보면 품질 점수가 실시간으로 다시 계산됩니다.</p></div>
+<div class="qcg"><canvas id="qcv" width="420" height="420" role="img" aria-label="품질 확인용 합성 망막"></canvas><div><label class="rg">초점 흐림<input id="q1" type="range" min="0" max="6" step=".25" value="0"></label><label class="rg">노출<input id="q2" type="range" min="-80" max="80" value="0"></label><label class="rg">한쪽 그늘<input id="q3" type="range" min="0" max="95" value="0"></label><div class="bars" id="qb"></div><p class="verdict" id="qv" role="status"></p></div></div></section>
+
+<section class="wide flow"><div class="hd"><h2>사진 한 장이 거치는 다섯 단계</h2></div><ol>
+<li><h3>품질 확인</h3><p>초점, 노출, 조명 균일도와 함께 시신경유두와 중심와가 제자리에 있는지 봅니다. 기준에 못 미치면 재지 않고 이유를 남깁니다.</p><b>출력: 계측 가능 여부와 사유</b></li>
+<li><h3>표준화</h3><p>기종과 조명에서 생긴 색과 밝기 차이를 줄이고, 유두 지름을 기준으로 크기를 맞춥니다.</p><b>출력: 비교 가능한 영상</b></li>
+<li><h3>구조 분할</h3><p>동맥, 정맥, 시신경유두, 함몰부, 중심와를 픽셀 단위로 나눕니다. 이후의 모든 계산은 이 지도 위에서 합니다.</p><b>출력: 구조별 지도</b></li>
+<li><h3>계측</h3><p>정해진 구역에서 정해진 식으로 41개 지표를 잽니다. 같은 지도를 넣으면 언제나 같은 값이 나옵니다.</p><b>출력: 41개 수치</b></li>
+<li><h3>정상 기준 비교</h3><p>값 자체보다 정상 눈 가운데 어디쯤인지가 중요합니다. 카메라별 정상 분포에 비추어 백분위로 바꿉니다.</p><b>출력: 지표별 백분위</b></li></ol>
+<div class="pct"><div><label class="rg">같은 측정값 <output id="pv"></output><input id="pr" type="range" min="110" max="190" value="138"></label><p id="pt"></p></div><svg id="ps" viewBox="0 0 640 240" role="img" aria-label="두 카메라의 정상 분포에서 같은 값의 위치"></svg></div><p class="fine">그림 4. 개념을 설명하는 가상 분포입니다. 측정값이 같아도 카메라의 정상 분포가 다르면 백분위가 달라집니다.</p></section>
+
+<section class="dark" id="models"><div class="hd"><h2>숫자는 어떻게 판단이 되나</h2></div><div class="two"><div><h3>CoMoE, 문제마다 다른 전문가를 부릅니다</h3><p>Cooperative Mixture-of-Experts는 잘하는 일이 다른 여러 모델을 두고, 입력에 따라 누구의 의견을 얼마나 들을지 정합니다. 아래 두 값을 바꾸면 비중이 달라집니다.</p><label class="rg">혈관 이상 신호<input id="e1" type="range" min="0" max="100" value="70"></label><label class="rg">유두 이상 신호<input id="e2" type="range" min="0" max="100" value="25"></label><div class="bars" id="eb"></div><p class="fine">비중 배분 방식을 보여주는 예시이며 실제 모델의 가중치가 아닙니다.</p></div>
+<div><h3>REMEDIS, 어디를 보았는지 함께 냅니다</h3><p>안저 사진을 분석한 결과와 함께, AI가 주목한 영역을 표시하는 설명 가능 AI 연구입니다. Swin-Large 기반 분류 모델에 Grad-CAM 계열의 시각적 설명을 결합했습니다.</p><p>열지도는 근거의 위치를 보여줄 뿐 그 자체가 병변의 증거는 아닙니다. 그래서 OASIS의 수치와 나란히 보도록 설계합니다. 하나는 어디를, 다른 하나는 얼마나를 말합니다.</p></div></div></section>
+
+<section class="wide" id="valid"><div class="hd"><h2>좋은 정확도보다 정직한 검증</h2><p>기준점을 옮기면 민감도와 특이도는 서로 반대로 움직입니다. 그리고 병이 드문 곳에서는 같은 AI도 양성 예측도가 떨어집니다.</p></div>
+<div class="roc"><svg id="rs" viewBox="0 0 640 260" role="img" aria-label="정상군과 질환군의 점수 분포와 기준점"></svg><div><label class="rg">판정 기준점<input id="r1" type="range" min="10" max="90" value="50"></label><label class="rg">검사받는 집단의 유병률 <output id="r2o"></output><input id="r2" type="range" min="1" max="50" value="10"></label><dl id="ro"></dl></div></div><p class="fine">가상의 점수 분포로 계산한 교육용 그림입니다. 제품 성능이 아닙니다.</p>
+<ul class="rules"><li><b>학습한 눈으로 시험하지 않습니다.</b> 같은 사람의 영상이 학습과 시험에 나뉘어 들어가지 않도록 환자 단위로 분리합니다.</li><li><b>기준점은 시험 전에 정합니다.</b> 병원마다 결과가 좋아 보이도록 바꾸지 않습니다.</li><li><b>정답은 여러 전문가가 만듭니다.</b> 서로 결과를 모른 채 판독하고, 다르면 정해진 절차로 합의합니다.</li><li><b>숫자에는 구간을 붙입니다.</b> 신뢰구간, 대상자 수, 제외한 영상의 비율을 함께 적습니다.</li></ul></section>
+
+<section class="wide" id="papers"><div class="hd"><h2>발표 논문</h2></div>
+<article><h3>REMEDIS: A Clinical AI Framework for Retinal Disease Diagnosis with Explainable Fundus Image Analysis</h3><p>Youngkyu Lee, Jinho Lee, Youngdae Jo, Jeongwoo Park. <i>Proceedings of the AAAI Conference on Artificial Intelligence</i>, 40(47), 40309–40314, 2026.</p><p><a href="https://ojs.aaai.org/index.php/AAAI/article/view/41470">논문 보기</a> <button class="cite" data-c="Lee, Y., Lee, J., Jo, Y., &amp; Park, J. (2026). REMEDIS: A Clinical AI Framework for Retinal Disease Diagnosis with Explainable Fundus Image Analysis. Proceedings of the AAAI Conference on Artificial Intelligence, 40(47), 40309–40314.">인용문 복사</button></p></article>
+<article><h3>Disentangling Co-occurring Retinal Pathologies with Saliency-Guided Sparse Expert Routing</h3><p>Nagur Shareef Shaik, Jeongwoo Park, Yeong-Jin Kim, Jaeuk Jung, Hyunjung Oh, Dong Hye Ye. <i>IEEE International Workshop on Machine Learning for Signal Processing (MLSP)</i>, 2026.</p><p>한 눈에 여러 병이 겹쳤을 때 관련 영역만 골라 전문가 모델로 보내는 방법을 공개 데이터 ODIR-2019에서 시험했습니다.</p></article>
+<div class="hd" style="margin-top:88px"><h2>특허 출원</h2><p>출원번호 기준이며, 출원은 권리 확정이나 제품 허가를 뜻하지 않습니다.</p></div>
+<div class="sc"><table><thead><tr><th>발명의 명칭</th><th>출원번호</th><th>출원일</th></tr></thead><tbody><tr><td>안저 이미지 기반의 안구 질환 예측 장치 및 그 동작 방법</td><td class="n">10-2025-0033129</td><td class="n">2025.03.14</td></tr><tr><td>인공지능을 활용한 경동맥 내중막 두께 및 협착 단계 측정 장치 및 그 동작 방법</td><td class="n">10-2025-0051915</td><td class="n">2025.04.21</td></tr><tr><td>안저 영상을 이용한 뇌혈관 협착 진단 보조 방법 및 장치</td><td class="n">10-2025-0135359</td><td class="n">2025.09.19</td></tr><tr><td>안저 영상을 이용한 뇌동맥류 진단 보조 방법 및 장치</td><td class="n">10-2025-0135358</td><td class="n">2025.09.19</td></tr><tr><td>형광안저조영술 영상 기반 다중 인스턴스 학습과 도메인 특화 증강을 이용한 망막동맥 정상 및 중증 협착 판별 방법 및 시스템</td><td class="n">10-2026-0066875</td><td class="n">2026.04.10</td></tr><tr><td>경동맥 협착증의 안저 영상 기반 선별 검사방법</td><td class="n">10-2026-0178647</td><td class="n">2026.09.18</td></tr><tr class=hi><td>정량 바이오마커 추출 방법 및 시스템</td><td class="n">10-2026-0187974</td><td class="n">2026.10.01</td></tr><tr><td>양안 안저영상의 비대칭 특징을 이용한 뇌동맥류 진단 보조 정보 제공 장치, 시스템, 방법 및 모델 학습 방법</td><td class="n">10-2026-0199879</td><td class="n">2026.10.16</td></tr><tr><td>안저영상을 이용한 뇌동맥류 변화 감시 장치 및 방법</td><td class="n">10-2026-0208460</td><td class="n">2026.10.27</td></tr></tbody></table></div></section>
+
+<section class="wide ref"><h2>지표의 근거가 되는 공개 연구</h2><ul><li>Knudtson MD 외. Revised formulas for summarizing retinal vessel diameters. <i>Curr Eye Res</i>, 2003. 혈관 굵기를 하나의 값으로 모으는 식</li><li>Zhou Y 외. AutoMorph: Automated Retinal Vascular Morphology Quantification Via a Deep Learning Pipeline. <i>Transl Vis Sci Technol</i>, 2022. 공개된 망막 혈관 계측 파이프라인</li></ul><p class="fine">OASIS는 연구개발 중인 기술입니다. 이 사이트의 내용은 연구 소개이며 진단이나 의료기기 판매를 위한 정보가 아닙니다. 41개 지표의 전체 정의와 검증 자료는 비밀유지계약을 맺은 공동연구 기관에 제공합니다.</p></section>
+<section class="con" id="contact"><h2>같은 자로 재 볼 데이터를 찾습니다</h2><p>기종이 다른 안저 영상, 추적 관찰 자료, 전신 질환 정보가 연결된 연구를 함께할 기관을 기다립니다. 영상을 밖으로 보내지 않고 기관 안에서 계측하는 방식도 논의할 수 있습니다.</p><address><a href="mailto:contact@pie-healthcare.com">contact@pie-healthcare.com</a><a href="tel:+82312527266">031-252-7266</a></address></section>
+</main>
+<footer><nav aria-label="파이헬스케어 사이트"><a href="https://www.piehealthcare.ai">메인</a><a href="https://www.piehealthcare.si">닥터아이 X-EYE</a><a href="https://www.phc.kr">의약품 유통</a><a href="https://www.piehealthcare.site">CRO와 인허가</a><a href="https://www.piehealthcare.cloud">병원 연동</a><a href="https://www.pieai.co.kr">파이링크</a></nav><p>파이헬스케어(주) · 대표이사 이영규 · 사업자등록번호 <span style="white-space:nowrap">124-87-49047</span> · 경기도 수원시 장안구 수성로 343</p></footer>
+<script src="three.min.js"></script><script src="retina.js"></script>
+<script>
+/* 입자 무대: 5만여 개의 점이 여덟 장면을 오간다 */
+(async()=>{const st=document.getElementById('stage'),dive=document.getElementById('dive'),cv=document.getElementById('cv'),T=window.THREE,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const css=st.parentNode.style,BG=['#ffffff','#2413e8','#07070f','#ffffff','#2413e8','#07070f','#ffffff','#2413e8'],INK=['#0b0b17','#ffffff','#ffffff','#0b0b17','#ffffff','#ffffff','#0b0b17','#ffffff'];
+const sm=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},lerp=(a,b,t)=>a+(b-a)*t,hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const head=document.querySelector('header');let r=null;try{r=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){}
+const steps=[...document.querySelectorAll('.fly>li')],last=steps.length-1,prog=()=>Math.max(0,Math.min(last,-dive.getBoundingClientRect().top/(st.clientHeight*1.5)));
+const paint=p=>{const i=Math.min(last-1,Math.floor(p)),m=sm(.42,.72,p-i),A=hex(BG[i]),B=hex(BG[i+1]);css.setProperty('--bg',`rgb(${A.map((v,k)=>Math.round(lerp(v,B[k],m)))})`);css.setProperty('--ink',m<.5?INK[i]:INK[i+1]);const on=dive.getBoundingClientRect().bottom>60;head.style.background=on?`linear-gradient(${css.getPropertyValue('--bg')} 72%,transparent)`:'';head.style.color=on?css.getPropertyValue('--ink'):'';head.style.borderColor=on?'transparent':''};
+if(!r){const f=()=>{paint(prog());requestAnimationFrame(f)};f();cv.style.display='none';return}
+let raw;try{raw=new Int16Array(Uint8Array.from(atob(window.RETINA),c=>c.charCodeAt(0)).buffer)}catch(e){const f=()=>{paint(prog());requestAnimationFrame(f)};f();return}
+const small=innerWidth<760,N=Math.min(raw.length/4,small?26000:53400),phone=()=>st.clientWidth/st.clientHeight<1;
+let seed=7;const R=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+const X=new Float32Array(N),Y=new Float32Array(N),Z=new Float32Array(N),K=new Float32Array(N),D=new Float32Array(N),Q=new Float32Array(N);
+for(let i=0;i<N;i++){X[i]=raw[i*4]/3000;Y[i]=raw[i*4+1]/3000;Z[i]=raw[i*4+2]/3000;K[i]=raw[i*4+3];D[i]=Math.hypot(X[i]-2.05,Y[i]-.13);Q[i]=R()}
+const mk=f=>{const a=new Float32Array(N*4);for(let i=0;i<N;i++){const v=f(i);a[i*4]=v[0];a[i*4+1]=v[1];a[i*4+2]=v[2];a[i*4+3]=v[3]||0}return new T.BufferAttribute(a,4)};
+const bowl=i=>{const q=(X[i]*X[i]+Y[i]*Y[i]);return q*.075-.7};
+/* 글자 */
+const word=(()=>{const c=document.createElement('canvas');c.width=1000;c.height=300;const g=c.getContext('2d',{willReadFrequently:true});g.font='800 270px "Pretendard Variable",Pretendard,"Malgun Gothic",Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';const w=g.measureText('OASIS').width;g.setTransform(960/w,0,0,1,500,160);g.fillText('OASIS',0,0);const d=g.getImageData(0,0,1000,300).data,p=[];for(let y=0;y<300;y+=2)for(let x=0;x<1000;x+=2)if(d[(y*1000+x)*4+3]>128)p.push(x,y);return p})();
+const cen=[...Array(8)].map((_,i)=>{const t=i/8*6.283;return[Math.cos(t)*3.6,Math.sin(t)*3.6,Math.sin(t*2)*1.5]}),bars=[...Array(41)].map((_,i)=>.9+3.6*Math.abs(Math.sin(i*1.7)*.55+Math.sin(i*.61+1)*.45));
+const heat=(x,y)=>Math.exp(-((x+1.5)**2+(y-1.7)**2)/1)+.8*Math.exp(-((x-1.6)**2+(y+1.6)**2)/.7);
+const S=[
+i=>[X[i],Y[i],bowl(i)+Z[i]*1.4],
+i=>{const j=Math.floor(R()*word.length/2)*2;return[(word[j]/500-1)*6.6+R()*.03,-(word[j+1]/150-1)*2+R()*.03,(R()-.5)*1.5]},
+i=>{const a=Q[i]<.5,s=.74,x=X[i]*s,y=Y[i]*s,q=(x*x+y*y)*(a?.03:-.022);return a?[x*(1+q)-3.1+(R()-.5)*.12,y*(1+q)+.9+(R()-.5)*.12,Z[i]+1.2,.15]:[x*(1+q)*1.12+2.9,y*(1+q)*1.12-.8,Z[i]-1.2,.85]},
+i=>{const l=[4.2,2.1,0,-2.1,-4.2,-4.9][K[i]];return[X[i]*.86,Y[i]*.86,l+Z[i]*1.4]},
+i=>{const b=i%41,a=b/41*6.283,h=R(),w=.17,u=(R()-.5)*w*2,v=(R()-.5)*w*2,q=4.1+u;return[Math.cos(a)*q-Math.sin(a)*v,h*bars[b]-2,Math.sin(a)*q+Math.cos(a)*v,h*bars[b]/4.5]},
+i=>{const c=cen[i%8],u=R()*6.283,v=Math.acos(2*R()-1);if(i%7===0){const e=R()<.55?[0,0,0]:cen[(i%8+1)%8],f=R();return[lerp(c[0],e[0],f),lerp(c[1],e[1],f),lerp(c[2],e[2],f),.2]}if(i%7===1){const q=1.15*Math.cbrt(R());return[q*Math.sin(v)*Math.cos(u),q*Math.cos(v),q*Math.sin(v)*Math.sin(u),1]}const q=i%3?.95:.95*Math.cbrt(R());return[c[0]+q*Math.sin(v)*Math.cos(u),c[1]+q*Math.cos(v),c[2]+q*Math.sin(v)*Math.sin(u),(i%8)/14]},
+i=>{const h=heat(X[i],Y[i]);return[X[i]*1.08,Y[i]*1.08,h*2.5+Z[i],Math.min(1,h*1.2)]},
+i=>{const q=Math.hypot(X[i],Y[i])||1e-6,t=q/4.3*2.35,k=3.5+Z[i];return[Math.sin(t)*X[i]/q*k,Math.sin(t)*Y[i]/q*k,Math.cos(t)*k]}].map(mk);
+const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));g.setAttribute('k',new T.BufferAttribute(K,1));g.setAttribute('ds',new T.BufferAttribute(D,1));g.setAttribute('sd',new T.BufferAttribute(Q,1));g.setAttribute('a',S[0]);g.setAttribute('b',S[1]);
+/* 장면별 색: 동맥, 정맥, 유두, 함몰부, 중심와, 조직, 강조 */
+const L=['#ff3d17','#2413e8','#0b0b17','#ff9d00','#5d5d78','#b9b9cc'],W=['#ffffff','#dcd9ff','#ffffff','#ffffff','#c9c4ff','#a59eff'],G=['#ff6a45','#7d73ff','#ffe2b0','#ffb23e','#d8d8ff','#4a4a78'],pal=[L,W,G,L,W,G,['#9a9ab0','#8585a0','#6b6b85','#6b6b85','#a5a5ba','#c9c9d8'],W],hot=['#ff3d17','#ffffff','#ff7a3c','#ff3d17','#ffd25e','#5fe6ff','#ff2a00','#ffffff'],add=[0,.35,.75,0,.35,.8,0,.35];
+const V3=h=>new T.Vector3(...hex(h).map(v=>v/255)),PL=pal.map(p=>p.map(V3)),HT=hot.map(V3);
+const u={m:{value:0},t:{value:0},z:{value:1},ca:{value:PL[0]},cb:{value:PL[1]},ha:{value:HT[0]},hb:{value:HT[1]},ad:{value:0},ms:{value:new T.Vector2(9,9)},asp:{value:1},fl:{value:new T.Vector2(1,0)},sw:{value:1},cam:{value:0}};
+const mat=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendEquation:T.AddEquation,uniforms:u,vertexShader:`attribute vec4 a,b;attribute float k,ds,sd;uniform float m,t,z,asp,sw,cam;uniform vec2 ms,fl;uniform vec3 ca[6],cb[6],ha,hb;varying vec3 vc;varying float va;
+vec3 pk(vec3 c[6],int i){return i==0?c[0]:i==1?c[1]:i==2?c[2]:i==3?c[3]:i==4?c[4]:c[5];}
+void main(){float q=clamp(m*1.7-sd*.7,0.,1.);q=q*q*(3.-2.*q);vec3 p=mix(a.xyz,b.xyz,q);float s=sin(q*3.14159)*sw;
+float an=s*(1.6+sd*1.8);p.xy=mat2(cos(an),sin(an),-sin(an),cos(an))*p.xy;p+=s*vec3(sin(p.y*1.3+t+sd*6.),cos(p.z*1.1+t*.8+sd*9.),sin(p.x*1.2+sd*14.))*1.5;p+=.014*vec3(sin(t*1.4+sd*60.),cos(t*1.1+sd*80.),sin(t+sd*40.));
+int i=int(k+.5);float dir=i==0?1.:i==1?-1.:0.;float pu=abs(dir)*pow(.5+.5*sin(ds*2.6-dir*t*3.2),10.)*mix(fl.x,fl.y,q);
+vec4 v=modelViewMatrix*vec4(p,1.);vec4 o=projectionMatrix*v;vec2 e=o.xy/o.w-ms;e.x*=asp;float f=exp(-dot(e,e)*26.);o.xy+=normalize(e+1e-5)*vec2(1./asp,1.)*f*.13*o.w;gl_Position=o;
+float h=mix(a.w,b.w,q);vec3 c=mix(pk(ca,i),pk(cb,i),q);c=mix(c,mix(ha,hb,q),smoothstep(.12,.75,h));c=mix(c,vec3(1.),pu*.55*cam);
+float w=i==5?.75:1.;gl_PointSize=min(z*(.8+sd*.9+pu*2.2+h*.9+f*2.)*w*(26./max(.6,-v.z)),z*16.);vc=c;va=(i==5?.55:.95)*smoothstep(.4,1.6,-v.z);}`,
+fragmentShader:`uniform float ad;varying vec3 vc;varying float va;void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,.55,d)*va;gl_FragColor=vec4(vc*a,a*(1.-ad));}`});
+const pts=new T.Points(g,mat);pts.frustumCulled=false;const sc=new T.Scene();sc.add(pts);const cam=new T.PerspectiveCamera(34,1,.05,100);
+/* 장면별 시점: 거리, 가로축 회전, 세로축 회전, 옆 이동 */
+const C=[{d:17,x:-.16,y:-.3,s:.23},{d:17.5,x:-.06,y:.12,s:0},{d:21,x:-.1,y:.22,s:.235},{d:20.5,x:-.2,y:-.86,s:.2},{d:16.5,x:.42,y:.4,s:.2},{d:19,x:-.1,y:.3,s:.24},{d:18,x:-.98,y:.15,s:.235},{d:13.5,x:.05,y:-.5,s:.2}];
+const lb=[...document.querySelectorAll('.lb')],la=[[-1.7,2.7,4.2],[-3.3,-2.3,2.1],[1.75,1.75,0],[2.05,1.0,-2.1],[-.74,-1.75,-4.2]],cnt=document.getElementById('cnt');
+let q=Math.min(devicePixelRatio||1,small?1.6:1.75),cur=0,first=true,gx=9,gy=9,mx=0,my=0,at=-1,vis=true,run=false,lt=0,slow=0;const v=new T.Vector3();
+const size=()=>{r.setPixelRatio(q);r.setSize(st.clientWidth,st.clientHeight,false)};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{const b=st.getBoundingClientRect();gx=(e.clientX-b.left)/b.width*2-1;gy=1-(e.clientY-b.top)/b.height*2},{passive:true});addEventListener('pointerleave',()=>gx=9);
+const frame=ms=>{if(!vis){run=false;return}const dt=lt?Math.min(100,ms-lt):16;lt=ms;slow=dt>32?slow+1:Math.max(0,slow-1);if(slow>30&&q>.8){q*=.8;slow=0;size()}
+const to=prog();cur=first||calm?to:cur+(to-cur)*(1-Math.exp(-dt/150));first=false;const i=Math.min(last-1,Math.floor(cur)),f=cur-i,m=sm(.3,.98,f),A=C[i],B=C[i+1],t=calm?2:ms/1000,w=st.clientWidth,h=st.clientHeight,ph=phone();
+if(at!==i){at=i;g.setAttribute('a',S[i]);g.setAttribute('b',S[i+1]);u.ca.value=PL[i];u.cb.value=PL[i+1];u.ha.value=HT[i];u.hb.value=HT[i+1]}
+const fl=[1,0,1,1,0,0,0,1];u.m.value=sm(.3,.98,f)*1;u.t.value=t;u.fl.value.set(fl[i],fl[i+1]);u.ad.value=lerp(add[i],add[i+1],m);u.cam.value=[0,1,1,0,1,1,0,1][m<.5?i:i+1];u.asp.value=w/h;u.z.value=q*(ph?1.05:1.25)*(h/850);u.sw.value=calm?.4:1;
+const kx=gx>5?0:gx,ky=gx>5?0:gy;mx+=(kx-mx)*.05;my+=(ky-my)*.05;u.ms.value.set(gx>5?9:lerp(u.ms.value.x>5?gx:u.ms.value.x,gx,.2),gx>5?9:lerp(u.ms.value.y>5?gy:u.ms.value.y,gy,.2));
+const spin=n=>n===4?t*.22:n===7?t*.2:n===5?Math.sin(t*.3)*.5:Math.sin(t*.35)*.09;pts.rotation.set(lerp(A.x,B.x,m)-my*.16,lerp(A.y+spin(i),B.y+spin(i+1),m)+mx*.24,0,'XYZ');
+const dv=Math.sin(sm(.3,.98,f)*Math.PI)*(i%2?-3.4:-5),fit=n=>ph?(n===1?2.6:n===2?1.5:n===5?1.62:n===4?1.75:1.5):1;cam.position.set(0,0,lerp(A.d*fit(i),B.d*fit(i+1),m)+dv);cam.lookAt(0,0,0);cam.aspect=w/h;const sx=ph?0:lerp(A.s,B.s,m),sy=ph?.125:lerp(i===1?.06:0,i===0?.06:0,m);cam.setViewOffset(w,h,-w*sx,h*sy,w,h);cam.updateProjectionMatrix();pts.updateMatrixWorld();
+const o3=1-Math.min(1,Math.abs(cur-3)*4);lb.forEach((e,j)=>{e.style.opacity=o3;if(o3>0){v.set(la[j][0]*.86,la[j][1]*.86,la[j][2]).applyMatrix4(pts.matrixWorld).project(cam);e.style.transform=`translate(${((v.x+1)/2*w).toFixed(1)}px,${((1-v.y)/2*h).toFixed(1)}px)`}});
+if(cnt)cnt.textContent=Math.round(41*sm(3.35,3.98,cur));paint(cur);r.render(sc,cam);requestAnimationFrame(frame)};
+const go=()=>{if(!run){run=true;lt=0;requestAnimationFrame(frame)}};new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;if(vis)go()}).observe(st);go()})();
+</script>
+<script>
+{const $=i=>document.getElementById(i),A6=[[102, 702, 367], [102, 692, 603], [68, 831, 562], [67, 835, 409], [49, 672, 592], [41, 682, 374]],V6=[[146, 711, 607], [146, 715, 363], [97, 798, 380], [97, 798, 590], [64, 764, 365], [63, 690, 599]],D=[735,485],DD=98;
+const ring=(r,w=3,d='')=>`<circle cx="735" cy="485" r="${r}" fill="none" stroke="#fff" stroke-width="${w}" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const zone=`<circle cx="735" cy="485" r="122.5" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="49"/>`+ring(98,2)+ring(147,2);
+const pts=(L,c)=>L.map(([w,x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="${c}" stroke="#fff" stroke-width="3"/>`).join('');
+let g='';for(let i=0;i<=1000;i+=62.5)g+=`<path d="M${i} 0V1000M0 ${i}H1000" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`;
+const K=[
+['동맥 대표 굵기','CRAE','132','µm','유두 가장자리에서 반 지름에서 한 지름 떨어진 고리 안의 굵은 동맥 여섯 개를 하나의 값으로 모읍니다.','굵기 '+A6.map(a=>a[0]).join(', ')+' → w = 0.88·√(w₁² + w₂²) 반복','좁아진 망막 동맥은 고혈압과의 관련이 널리 연구되었습니다.',zone+pts(A6,'#ff3d17')],
+['정맥 대표 굵기','CRVE','230','µm','같은 고리에서 굵은 정맥 여섯 개를 모읍니다. 정맥은 단면이 달라 다른 계수를 씁니다.','굵기 '+V6.map(a=>a[0]).join(', ')+' → w = 0.95·√(w₁² + w₂²) 반복','정맥 확장은 당뇨망막병증 등과의 관련이 연구되었습니다.',zone+pts(V6,'#2413e8')],
+['동정맥 굵기 비','AVR','0.57','','대표 동맥 굵기를 대표 정맥 굵기로 나눕니다. 확대율의 영향이 서로 지워지는 장점이 있습니다.','AVR = CRAE ÷ CRVE = 132 ÷ 230','비율만 보면 동맥이 좁아진 것인지 정맥이 넓어진 것인지 알 수 없어 세 값을 함께 봅니다.',zone+pts(A6,'#ff3d17')+pts(V6,'#2413e8')],
+['가지의 복잡도','FD','1.47','','사진을 격자로 덮고 혈관이 지나는 칸을 셉니다. 칸을 줄일 때 개수가 늘어나는 속도가 복잡도입니다.','FD = Δ log N(s) ÷ Δ log(1/s), 칸 크기 여섯 단계','가는 혈관을 놓치면 값이 낮아지므로 품질 확인이 먼저입니다.',g],
+['혈관 밀도','VD','7.2','%','사진에서 볼 수 있는 망막 가운데 혈관이 차지하는 면적입니다.','VD = 혈관 픽셀 수 ÷ 망막 픽셀 수 × 100','황반 주변만 따로 재면 중심 시력을 맡는 부위를 볼 수 있습니다.','<circle cx="500" cy="500" r="476" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>'],
+['시신경 함몰비','CDR','0.41','','시신경유두의 세로 길이에서 가운데 함몰부가 차지하는 비율입니다.','CDR = 함몰부 세로 ÷ 유두 세로','녹내장 연구의 기본 지표입니다. 유두가 원래 크면 정상이어도 비율이 클 수 있습니다.','<ellipse cx="735" cy="485" rx="49" ry="54" fill="none" stroke="#fff" stroke-width="5"/><circle cx="737" cy="485" r="22" fill="none" stroke="#ff3d17" stroke-width="5"/><path d="M806 431V539M660 463V507" stroke="#fff" stroke-width="4"/>'],
+['중심와 거리','DFD','3.3','유두지름','유두 중심에서 중심와까지의 거리를 유두 지름으로 잽니다. 이 거리가 벗어나면 촬영이나 분할을 의심합니다.','DFD = |중심와 − 유두| ÷ 유두 지름','사진마다 다른 확대율을 맞추는 내부의 자로 씁니다.','<path d="M735 485L415 515" stroke="#fff" stroke-width="4" stroke-dasharray="12 9"/><circle cx="735" cy="485" r="49" fill="none" stroke="#fff" stroke-width="4"/><circle cx="415" cy="515" r="14" fill="#ff3d17" stroke="#fff" stroke-width="4"/>'],
+['굽은 정도','TI','길이 비','','혈관을 따라 잰 길이를 양 끝의 직선거리로 나눕니다. 곧으면 1, 굽을수록 커집니다.','TI = 곡선 길이 ÷ 직선 길이','길이 비, 곡률 제곱처럼 정의가 여럿이라 어떤 식을 썼는지 밝혀야 비교할 수 있습니다.','<path d="M726 440C690 330 570 230 410 214" fill="none" stroke="#ff3d17" stroke-width="7"/><path d="M726 440L410 214" stroke="#fff" stroke-width="4" stroke-dasharray="12 9"/>']];
+const C=$('chips');C.innerHTML=K.map((k,i)=>`<button data-i="${i}"><span>${k[0]}</span><b>${k[2]==='길이 비'?'TI':k[2]}</b></button>`).join('');
+const show=i=>{const k=K[i];C.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));$('ov').innerHTML=k[7];$('read').innerHTML=`<strong>${k[2]==='길이 비'?'TI':k[2]}<small>${k[3]||k[1]}</small></strong><h3>${k[0]} <span style="font-weight:500">${k[1]}</span></h3><p>${k[4]}</p><code>${k[5]}</code><p>${k[6]}</p>`};
+C.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});show(0);
+const vw=$('view');vw.dataset.m=1;document.querySelector('.sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vw.dataset.m=b.dataset.m;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('cmp').addEventListener('input',e=>document.querySelectorAll('.cmp').forEach(c=>c.style.setProperty('--c',e.target.value+'%')));
+/* 품질: 화면의 픽셀로 실제 계산 */
+const bar=(n,v,c)=>`<div><span>${n}</span><i style="--w:${v}%${c?';--c:'+c:''}"></i><b>${Math.round(v)}</b></div>`;
+const cv=$('qcv'),x=cv.getContext('2d',{willReadFrequently:true}),im=new Image();let ref=0;
+const qc=()=>{const bl=+$('q1').value,ex=+$('q2').value,sh=+$('q3').value;x.filter=`blur(${bl}px) brightness(${100+ex}%)`;x.fillStyle='#000';x.fillRect(0,0,420,420);x.drawImage(im,0,0,420,420);x.filter='none';
+if(sh){const g=x.createLinearGradient(40,40,400,400);g.addColorStop(0,'#0000');g.addColorStop(1,`rgba(0,0,0,${sh/100})`);x.fillStyle=g;x.fillRect(0,0,420,420)}
+let d;try{d=x.getImageData(0,0,420,420).data}catch(e){$('qv').textContent='이 브라우저에서는 계산을 실행할 수 없습니다.';return}
+const L=(a,b)=>{const i=(b*420+a)*4;return d[i]*.3+d[i+1]*.59+d[i+2]*.11};let s=0,n=0,m=0,sat=0,Q=[0,0,0,0],qn=[0,0,0,0];
+for(let b=40;b<380;b+=2)for(let a=40;a<380;a+=2){if((a-210)**2+(b-210)**2>168**2)continue;const l=L(a,b),z=4*l-L(a-1,b)-L(a+1,b)-L(a,b-1)-L(a,b+1);s+=z*z;m+=l;n++;if(d[(b*420+a)*4]>=253)sat++;const q=(a>210)+2*(b>210);Q[q]+=l;qn[q]++}
+m/=n;const sharp=Math.sqrt(s/n)/Math.max(12,m)*100;if(!ref)ref=sharp;Q=Q.map((v,i)=>v/qn[i]);const f=Math.min(100,sharp/ref*100),e=Math.max(0,Math.min(100,100-Math.max(0,55-m)*2.6-Math.max(0,m-125)*1.6-sat/n*90)),u=Math.max(0,Math.min(100,(Math.min(...Q)/Math.max(...Q)-.25)/.55*100));
+const c=v=>v<45?'#ff3d17':'';$('qb').innerHTML=bar('초점',f,c(f))+bar('노출',e,c(e))+bar('조명 균일도',u,c(u));
+const w=[f<45&&'초점이 흐려 가는 혈관이 사라집니다',e<45&&'노출이 맞지 않아 경계가 묻힙니다',u<45&&'한쪽이 어두워 좌우 값을 비교할 수 없습니다'].filter(Boolean);$('qv').textContent=w.length?'계측 보류: '+w[0]:'계측 가능: 다음 단계로 넘깁니다';$('qv').style.color=w.length?'#c42200':'#2413e8'};
+im.onload=()=>{qc();['q1','q2','q3'].forEach(i=>$(i).addEventListener('input',qc))};fetch('raw.jpg').then(r=>r.blob()).then(b=>im.src=URL.createObjectURL(b));
+/* 분포 */
+const N=(v,m,s)=>Math.exp(-((v-m)**2)/(2*s*s)),Phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
+const curve=(m,s,lo,hi,h,b)=>{let o='';for(let i=0;i<=100;i++){const v=lo+(hi-lo)*i/100;o+=`${i?'L':'M'}${(i*6.4).toFixed(1)} ${(b-h*N(v,m,s)).toFixed(1)}`}return o};
+const pf=()=>{const v=+$('pr').value,X=(v-110)*8,a=Phi((v-158)/13)*100,b=Phi((v-140)/12)*100;$('pv').textContent=v+'µm';$('pt').innerHTML=`카메라 가에서는 하위 ${Math.max(1,Math.round(a))}%, 카메라 나에서는 하위 ${Math.max(1,Math.round(b))}% 위치입니다.`;
+$('ps').innerHTML=`<path d="${curve(158,13,110,190,150,200)}" fill="none" stroke="#2413e8" stroke-width="4"/><path d="${curve(140,12,110,190,150,200)}" fill="none" stroke="#ff3d17" stroke-width="4"/><path d="M0 200H640" stroke="#0b0b17"/><path d="M${X} 20V200" stroke="#0b0b17" stroke-width="3"/><text x="410" y="40" font-size="17" font-weight="700" fill="#2413e8">카메라 가 정상군</text><text x="60" y="40" font-size="17" font-weight="700" fill="#c42200">카메라 나 정상군</text><text x="0" y="226" font-size="15">110µm</text><text x="640" y="226" font-size="15" text-anchor="end">190µm</text>`};$('pr').addEventListener('input',pf);pf();
+const mo=()=>{const a=+$('e1').value/22,b=+$('e2').value/22,z=[a*1.1,a*.8+b*.2,b*1.15,1.1,(a+b)*.42].map(Math.exp),s=z.reduce((p,q)=>p+q);$('eb').innerHTML=['혈관 굵기','혈관 형태','시신경','황반','전체 영상'].map((n,i)=>bar(n,z[i]/s*100)).join('')};$('e1').addEventListener('input',mo);$('e2').addEventListener('input',mo);mo();
+const roc=()=>{const c=+$('r1').value,p=+$('r2').value/100,se=1-Phi((c-62)/13),sp=Phi((c-36)/12),pp=se*p/(se*p+(1-sp)*(1-p)),np=sp*(1-p)/(sp*(1-p)+(1-se)*p),f=v=>(v*100).toFixed(0)+'%',X=c*6.4;$('r2o').textContent=(p*100)+'%';
+$('ro').innerHTML=[['민감도',se],['특이도',sp],['양성 예측도',pp],['음성 예측도',np]].map(([a,b])=>`<div><dt>${a}</dt><dd>${f(b)}</dd></div>`).join('');
+const A=curve(36,12,0,100,170,220),B=curve(62,13,0,100,170,220);$('rs').innerHTML=`<defs><clipPath id="r"><rect x="${X}" width="640" height="260"/></clipPath></defs><path d="${A}L640 220L0 220Z" fill="#c9c9d6"/><path d="${B}L640 220L0 220Z" fill="#2413e8" fill-opacity=".22"/><g clip-path="url(#r)"><path d="${A}L640 220L0 220Z" fill="#ff3d17"/><path d="${B}L640 220L0 220Z" fill="#2413e8" fill-opacity=".75"/></g><path d="M0 220H640M${X} 14V220" stroke="#0b0b17" stroke-width="3"/><text x="150" y="40" font-size="17" font-weight="700">정상군</text><text x="430" y="40" font-size="17" font-weight="700" fill="#2413e8">질환군</text><text x="${Math.min(X+8,520)}" y="246" font-size="15" font-weight="700">양성으로 판정 →</text>`};$('r1').addEventListener('input',roc);$('r2').addEventListener('input',roc);roc();
+document.querySelectorAll('.cite').forEach(b=>b.addEventListener('click',()=>navigator.clipboard.writeText(b.dataset.c).then(()=>b.textContent='복사했습니다',()=>b.textContent='복사할 수 없습니다')))}
+</script>
+</body>
+</html>
